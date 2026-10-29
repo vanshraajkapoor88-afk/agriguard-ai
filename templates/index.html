@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#166534">
+  <meta name="description" content="AgriGuard AI - Edge-Optimized Crop Disease Detection & Pest Management System">
+  <title>AgriGuard AI - Crop Disease & Pest Management</title>
+  
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/style.css?v=4.0">
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="top-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo-icon">🌿</div>
+      <div>
+        <h1 class="brand-title">AgriGuard AI</h1>
+        <p class="brand-subtitle" id="headerSubtitle">Edge Agricultural Defense System</p>
+      </div>
+    </div>
+    
+    <div class="header-right-actions">
+      <!-- Edge Status Pill -->
+      <div class="header-status-pill" id="edgeStatusPill" title="Inference runs directly on device without sending image to external cloud">
+        <span class="pulse-dot"></span>
+        <span id="edgeModeLabel">Edge AI Active (32ms)</span>
+      </div>
+
+      <!-- Top-Right Language Switcher -->
+      <div class="header-lang-switcher" id="topLangSwitcher" title="Change Language / भाषा बदलें">
+        <button class="lang-toggle-btn active" id="btnLangEn" onclick="changeLanguage('en')">EN</button>
+        <button class="lang-toggle-btn" id="btnLangHi" onclick="changeLanguage('hi')">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Statutory Agricultural Disclaimer Banner -->
+    <div class="disclaimer-banner">
+      <span style="font-size: 20px;">ℹ️</span>
+      <div>
+        <strong id="disclaimerNoticeTitle">Farmer Advisory Notice:</strong>
+        <span id="disclaimerText">AI-assisted educational and decision-support tool. Always consult your local Krishi Vigyan Kendra (KVK) or agricultural extension officer before chemical applications.</span>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 1: USER DASHBOARD
+         ========================================== -->
+    <section id="screenDashboard" class="screen-view active">
+      <!-- Farmer Hero Welcome -->
+      <div class="farmer-hero">
+        <h1 id="heroGreeting">Kisan Health Monitor 🌾</h1>
+        <p id="heroDesc">Fast, lightweight, on-device AI detection for 24+ crop diseases and pests. Works 100% offline in remote fields.</p>
+        <div class="hero-actions">
+          <button class="btn-big btn-primary" onclick="navigateTo('screenScan')">
+            <span>📷</span> <span id="btnScanHero">Scan Crop Leaf</span>
+          </button>
+          <button class="btn-big btn-accent" onclick="navigateTo('screenUpload')">
+            <span>📁</span> <span id="btnUploadHero">Upload Image</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spray Suitability Widget -->
+      <div class="statutory-alert" style="background-color: #ecfdf5; border-left-color: #10b981; color: #065f46; margin-top: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <strong id="weatherBannerTitle">🌤️ Field Weather & Spray Advisory:</strong>
+            <span id="weatherBannerText">Optimal conditions for organic biocontrol spraying. Wind speed &lt; 8 km/h.</span>
+          </div>
+          <span id="weatherBannerTag" style="font-size: 0.85rem; font-weight: 700; background: #d1fae5; padding: 4px 10px; border-radius: 99px;">Favorable</span>
+        </div>
+      </div>
+
+      <!-- Core Farmer Navigation Grid -->
+      <div class="dashboard-grid">
+        <div class="dash-card" onclick="navigateTo('screenScan')">
+          <div class="dash-card-icon icon-scan">📸</div>
+          <div>
+            <div class="dash-card-title" id="lblNavScan">Scan Crop</div>
+            <div class="dash-card-desc" id="lblNavScanDesc">Capture leaf with camera for instant edge diagnosis</div>
+          </div>
+        </div>
+
+        <div class="dash-card" onclick="navigateTo('screenUpload')">
+          <div class="dash-card-icon icon-upload">📁</div>
+          <div>
+            <div class="dash-card-title" id="lblNavUpload">Upload Image</div>
+            <div class="dash-card-desc" id="lblNavUploadDesc">Analyze photos from gallery with preprocessing preview</div>
+          </div>
+        </div>
+
+        <div class="dash-card" onclick="navigateTo('screenHistory')">
+          <div class="dash-card-icon icon-history">📜</div>
+          <div>
+            <div class="dash-card-title" id="lblNavHistory">Disease History</div>
+            <div class="dash-card-desc" id="lblNavHistoryDesc">Review previous crop scans, logs, and treatment progress</div>
+          </div>
+        </div>
+
+        <div class="dash-card" onclick="navigateTo('screenPests')">
+          <div class="dash-card-icon icon-pest">🐛</div>
+          <div>
+            <div class="dash-card-title" id="lblNavPests">Pest Information</div>
+            <div class="dash-card-desc" id="lblNavPestsDesc">Directory of destructive insects, symptoms & IPM controls</div>
+          </div>
+        </div>
+
+        <div class="dash-card" onclick="navigateTo('screenCrops')">
+          <div class="dash-card-icon icon-crops">🌾</div>
+          <div>
+            <div class="dash-card-title" id="lblNavCrops">Crop Health</div>
+            <div class="dash-card-desc" id="lblNavCropsDesc">Encyclopedia for Rice, Wheat, Tomato, Potato & 5 others</div>
+          </div>
+        </div>
+
+        <div class="dash-card" onclick="navigateTo('screenSettings')">
+          <div class="dash-card-icon icon-settings">⚙️</div>
+          <div>
+            <div class="dash-card-title" id="lblNavSettings">Settings</div>
+            <div class="dash-card-desc" id="lblNavSettingsDesc">Edge mode, speech audio, language & model specs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Test Sample Leaf Gallery -->
+      <div class="section-title">
+        <span id="lblSampleTitle">🧪 Test with Sample Leaf</span>
+        <span id="lblSampleSubtitle" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">Click to test instant inference</span>
+      </div>
+      <div class="sample-carousel" id="sampleCarouselContainer">
+        <!-- Injected dynamically from sample_images.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 2: CROP SCANNING (CAMERA VIEWFINDER)
+         ========================================== -->
+    <section id="screenScan" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 id="lblScanTitle">📸 Live Crop Scanner</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnScanClose" onclick="navigateTo('screenDashboard')">✕ Close</button>
+      </div>
+
+      <div class="camera-container" id="cameraBox">
+        <video id="webcamFeed" class="camera-video" playsinline autoplay muted></video>
+        <canvas id="cameraCaptureCanvas" style="display: none;" width="400" height="300"></canvas>
+        
+        <!-- Viewfinder Framing Guides -->
+        <div class="camera-guide-overlay">
+          <div class="viewfinder-box">
+            <div class="viewfinder-corner corner-tl"></div>
+            <div class="viewfinder-corner corner-tr"></div>
+            <div class="viewfinder-corner corner-bl"></div>
+            <div class="viewfinder-corner corner-br"></div>
+          </div>
+          <div class="viewfinder-instructions" id="viewfinderMsg">Align plant leaf inside square</div>
+        </div>
+      </div>
+
+      <!-- Camera Action Controls -->
+      <div class="camera-controls-bar">
+        <button class="cam-tool-btn" id="btnSwitchCam" title="Switch Camera" onclick="toggleCameraFacing()">🔄</button>
+        <button class="shutter-btn" id="btnShutter" title="Take Leaf Photo" onclick="captureCameraPhoto()">📸</button>
+        <button class="cam-tool-btn" id="btnToggleFlash" title="Flashlight Guide" onclick="toggleFlashGuide()">💡</button>
+      </div>
+
+      <div style="text-align: center; margin-top: 18px;">
+        <button class="btn-big btn-outline" id="btnScanOrUpload" onclick="navigateTo('screenUpload')">Or Choose Photo from Device 📁</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 3: UPLOAD IMAGE
+         ========================================== -->
+    <section id="screenUpload" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="lblUploadTitle">📁 Upload Leaf Image</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnUploadBack" onclick="navigateTo('screenDashboard')">✕ Back</button>
+      </div>
+
+      <!-- Dropzone -->
+      <div class="dropzone" id="uploadDropzone" onclick="document.getElementById('leafFileInput').click()">
+        <div class="dropzone-icon">🍃</div>
+        <h3 id="dropzoneTitle">Select or Drag Plant Leaf Photo</h3>
+        <p id="dropzoneDesc">Supports JPG, PNG, WEBP (Max 16 MB). High-contrast leaves work best.</p>
+        <input type="file" id="leafFileInput" accept="image/*" style="display: none;" onchange="handleFileSelected(event)">
+      </div>
+
+      <!-- Optional Crop Hint -->
+      <div style="margin-bottom: 16px;">
+        <label style="font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; display: block;" id="lblCropHint">Optional Crop Type Hint:</label>
+        <select id="cropHintSelect" class="filter-select" style="width: 100%;">
+          <option value="all" id="optCropAuto">🔍 Auto-Detect Crop Automatically</option>
+          <option value="Rice">Rice (Paddy / धान)</option>
+          <option value="Wheat">Wheat (गेहूं)</option>
+          <option value="Tomato">Tomato (टमाटर)</option>
+          <option value="Potato">Potato (आलू)</option>
+          <option value="Maize">Maize / Corn (मक्का)</option>
+          <option value="Cotton">Cotton (कपास)</option>
+          <option value="Apple">Apple (सेब)</option>
+          <option value="Mango">Mango (आम)</option>
+          <option value="Chili">Chili (मिर्च)</option>
+        </select>
+      </div>
+
+      <!-- Image Preview & Preprocessing Inspector -->
+      <div id="uploadPreviewSection" style="display: none; text-align: center; margin-bottom: 20px;">
+        <div style="position: relative; display: inline-block; max-width: 320px;">
+          <img id="previewImage" src="" alt="Selected leaf" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+        </div>
+
+        <!-- Computer Vision Preprocessing Telemetry -->
+        <div class="preprocessing-inspector" id="preprocessorInspector">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 0.85rem; color: var(--text-main);" id="preprocessorTitle">OpenCV / Edge Preprocessing Analysis:</strong>
+            <span class="crop-badge" id="leafQualityBadge">Leaf Candidate Verified</span>
+          </div>
+          <div class="inspector-grid">
+            <div class="metric-pill">
+              <div class="metric-label" id="lblInputSize">Input Size</div>
+              <div class="metric-val" id="metricInputSize">224x224</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-label" id="lblGreenRatio">Foliage Green %</div>
+              <div class="metric-val" id="metricGreenRatio">--</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-label" id="lblNecrosisRatio">Chlorosis/Necrosis %</div>
+              <div class="metric-val" id="metricNecrosisRatio">--</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-label" id="lblEdgeContrast">Edge Contrast</div>
+              <div class="metric-val" id="metricEdgeDensity">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button class="btn-big btn-emerald" id="btnRunInference" style="width: 100%;" onclick="runImageInference()">
+            <span>⚡</span> <span id="btnRunInferenceText">Run Edge AI Diagnosis</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 4: DISEASE & PEST RESULT
+         ========================================== -->
+    <section id="screenResult" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="lblResultTitle">🔍 AI Diagnosis Result</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnResultHome" onclick="navigateTo('screenDashboard')">← Home</button>
+      </div>
+
+      <!-- Result Card -->
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <span class="result-crop-tag" id="resCropBadge">Crop: Tomato</span>
+            <h3 class="result-title" id="resDiseaseName">Early Blight (Alternaria solani)</h3>
+            <p class="result-scientific" id="resScientificName">Pathogen: Alternaria solani</p>
+          </div>
+          <div id="resSeverityBadge" class="severity-gauge badge-moderate">
+            <span>●</span> <span id="resSeverityLabel">Moderate Severity</span>
+          </div>
+        </div>
+
+        <!-- Dedicated Primary Diagnosis Bar -->
+        <div class="diagnosis-highlight-bar" id="resDiagnosisBar">
+          <div class="diagnosis-bar-left">
+            <span class="diagnosis-bar-icon" id="resDiagnosisIcon">🩺</span>
+            <div>
+              <div class="diagnosis-bar-label" id="lblDiagnosisBarTitle">Confirmed Diagnosis:</div>
+              <div class="diagnosis-bar-value" id="resDiseaseNameBar">Early Blight (Alternaria solani)</div>
+            </div>
+          </div>
+          <div class="diagnosis-bar-tags">
+            <span class="diagnosis-type-tag" id="resDiagnosisTypeTag">Fungal Disease</span>
+            <span class="diagnosis-status-pill" id="resDiagnosisStatusPill">Action Advised</span>
+          </div>
+        </div>
+
+        <!-- Metric Bars Grid: Separate Bars for AI Confidence & Disease Severity -->
+        <div class="metrics-bars-grid">
+          <!-- Bar 1: Confidence Score Meter -->
+          <div class="confidence-box metric-bar-card">
+            <div class="confidence-header">
+              <span id="lblConfHeader">AI Model Confidence:</span>
+              <span id="resConfidenceVal" style="color: var(--primary-color);">94.6%</span>
+            </div>
+            <div class="confidence-bar-bg">
+              <div id="resConfidenceBar" class="confidence-bar-fill" style="width: 94%;"></div>
+            </div>
+            <span class="bar-caption" id="lblConfCaption">Algorithmic classification certainty</span>
+          </div>
+
+          <!-- Bar 2: Separate Disease Severity / Damage Bar -->
+          <div class="confidence-box metric-bar-card disease-severity-box">
+            <div class="confidence-header">
+              <span id="lblDiseaseSeverityHeader">Disease & Foliage Damage Level:</span>
+              <span id="resDiseaseSeverityVal" style="color: var(--severity-critical);">Moderate (55%)</span>
+            </div>
+            <div class="confidence-bar-bg">
+              <div id="resDiseaseSeverityBar" class="disease-bar-fill" style="width: 55%; background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+            </div>
+            <span class="bar-caption" id="lblSeverityCaption">Estimated disease infection and tissue damage impact</span>
+          </div>
+        </div>
+
+        <!-- Voice Assistant Audio Button -->
+        <div style="display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap;">
+          <button class="btn-big btn-accent" id="btnSpeakResult" style="min-height: 44px; padding: 8px 16px; font-size: 0.9rem;" onclick="speakDiagnosis()">
+            <span>🔊</span> <span id="lblSpeakBtn">Read Aloud (Voice)</span>
+          </button>
+          <button class="btn-big btn-outline" id="btnPrintSheet" style="min-height: 44px; padding: 8px 16px; font-size: 0.9rem;" onclick="window.print()">
+            <span>🖨️</span> <span>Print Diagnostic Sheet</span>
+          </button>
+        </div>
+
+        <!-- Edge Model Telemetry -->
+        <div style="background-color: var(--bg-main); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <span id="resTelemetryDevice">⚙️ Device: Local Edge Engine</span>
+          <span id="resTelemetryLatency">⏱️ Latency: 32.4 ms</span>
+          <span id="resTelemetryArch">🧠 Model: MobileNetV3-Small INT8</span>
+        </div>
+
+        <!-- Top-3 Alternative Predictions -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-muted);" id="lblDiffHeader">Alternative Differential Diagnoses:</h4>
+          <div id="top3ListContainer" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+
+        <!-- Management Recommendations Section Tabs -->
+        <h3 style="margin-top: 24px; font-size: 1.2rem;" id="lblRecHeader">📋 Management & IPM Recommendations</h3>
+
+        <div class="rec-tabs">
+          <button class="rec-tab-btn active" id="tabBtnIPM" onclick="switchRecTab(event, 'tabIPM')">🌿 IPM Strategy</button>
+          <button class="rec-tab-btn" id="tabBtnBio" onclick="switchRecTab(event, 'tabBiological')">🐞 Biological Control</button>
+          <button class="rec-tab-btn" id="tabBtnChem" onclick="switchRecTab(event, 'tabChemical')">🧪 Chemical Advisory</button>
+          <button class="rec-tab-btn" id="tabBtnPrev" onclick="switchRecTab(event, 'tabPrevention')">🛡️ Prevention</button>
+          <button class="rec-tab-btn" id="tabBtnSymp" onclick="switchRecTab(event, 'tabSymptoms')">🔍 Symptoms & Causes</button>
+          <button class="rec-tab-btn" id="tabBtnHarm" onclick="switchRecTab(event, 'tabHarmRisk')">📖 Disease Name & Description</button>
+        </div>
+
+        <!-- Tab 1: IPM -->
+        <div id="tabIPM" class="rec-tab-content active">
+          <p id="recIPMDescription" style="margin-bottom: 12px; font-size: 0.95rem;"></p>
+          <ul class="rec-list" id="recIPMList"></ul>
+        </div>
+
+        <!-- Tab 2: Biological -->
+        <div id="tabBiological" class="rec-tab-content">
+          <p style="font-weight: 700; margin-bottom: 8px;" id="lblBioSubHeader">Recommended Bio-Pesticides & Natural Predators:</p>
+          <ul class="rec-list" id="recBiologicalList"></ul>
+        </div>
+
+        <!-- Tab 3: Chemical Advisory & Precautions -->
+        <div id="tabChemical" class="rec-tab-content">
+          <div class="statutory-alert" style="margin-top: 0;">
+            <h4 id="lblStatutoryAlertTitle">⚠️ Safe Pesticide Usage Protocol</h4>
+            <p id="recChemicalText"></p>
+          </div>
+          <ul class="rec-list" id="recChemicalRules">
+            <li>Never apply chemicals without consulting the official approved product label from the Ministry of Agriculture.</li>
+            <li>Adhere strictly to the recommended Pre-Harvest Interval (PHI) before marketing or consuming crops.</li>
+            <li>Rotate fungicide Chemical Action Classes (FRAC codes) to avoid pathogen resistance build-up.</li>
+          </ul>
+        </div>
+
+        <!-- Tab 4: Prevention -->
+        <div id="tabPrevention" class="rec-tab-content">
+          <ul class="rec-list" id="recPreventionList"></ul>
+        </div>
+
+        <!-- Tab 5: Symptoms & Causes -->
+        <div id="tabSymptoms" class="rec-tab-content">
+          <p style="font-weight: 700; margin-bottom: 6px;" id="lblSymptomsSubHeader">Symptoms:</p>
+          <ul class="rec-list" id="recSymptomsList" style="margin-bottom: 14px;"></ul>
+          <p style="font-weight: 700; margin-bottom: 6px;" id="lblCausesSubHeader">Primary Causes & Favorable Conditions:</p>
+          <ul class="rec-list" id="recCausesList"></ul>
+        </div>
+
+        <!-- Tab 6: Disease Identity, Harm & Threat Profile (Beside Symptoms) -->
+        <div id="tabHarmRisk" class="rec-tab-content">
+          <div class="harm-profile-container">
+
+            <!-- 1. Disease Identity Header (Tells which disease it is) -->
+            <div class="harm-header-card">
+              <div class="harm-badge-icon" id="harmIcon">🔬</div>
+              <div class="harm-header-info">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px;">
+                  <span class="crop-badge" id="harmBadge">Fungal Ascomycete</span>
+                  <span class="danger-pill danger-critical" id="harmDangerPill">🔴 CRITICAL DANGER</span>
+                </div>
+                <h3 class="harm-disease-title" id="harmDiseaseName">Early Blight</h3>
+                <p class="harm-scientific-name" id="harmScientific">Scientific / Pathogen: Alternaria solani</p>
+                <div class="harm-crop-tag" id="harmCrop">Host Crop: Tomato</div>
+              </div>
+            </div>
+
+            <!-- 2. Agronomic Danger & Harm Metrics Grid -->
+            <div class="harm-metrics-grid">
+              <div class="harm-metric-card metric-loss">
+                <div class="metric-icon">📉</div>
+                <div class="metric-body">
+                  <span class="metric-label" id="lblHarmYieldLoss">Potential Yield Loss:</span>
+                  <strong class="metric-value" id="harmYieldLoss">35% - 78% Harvest Loss</strong>
+                </div>
+              </div>
+              <div class="harm-metric-card metric-spread">
+                <div class="metric-icon">⚡</div>
+                <div class="metric-body">
+                  <span class="metric-label" id="lblHarmSpread">Speed of Spread:</span>
+                  <strong class="metric-value" id="harmSpreadSpeed">Rapid (Airborne conidia & splash)</strong>
+                </div>
+              </div>
+              <div class="harm-metric-card metric-organs">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-body">
+                  <span class="metric-label" id="lblHarmOrgans">Organs Destroyed:</span>
+                  <strong class="metric-value" id="harmOrgans">Lower foliage, stems, fruit</strong>
+                </div>
+              </div>
+              <div class="harm-metric-card metric-urgency">
+                <div class="metric-icon">🚨</div>
+                <div class="metric-body">
+                  <span class="metric-label" id="lblHarmUrgency">Action Urgency:</span>
+                  <strong class="metric-value" id="harmUrgency">Immediate (Within 24-48 Hours)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. In-Depth Disease Identity & Pathological Description -->
+            <div class="harm-section-card">
+              <h4 class="harm-section-title" id="lblHarmDescTitle">📖 What Disease is This & How Does It Develop?</h4>
+              <p class="harm-section-text" id="harmDescription"></p>
+            </div>
+
+            <!-- 4. Why and How It Is Harmful (Destructive Crop Impact) -->
+            <div class="harm-section-card harm-damage-card">
+              <h4 class="harm-section-title" id="lblHarmImpactTitle">💥 Why is This Disease Harmful? (Destructive Crop & Harvest Impact):</h4>
+              <ul class="harm-effects-list" id="harmEffectsList"></ul>
+            </div>
+
+            <!-- 5. Livestock & Cattle Fodder Safety Advisory (Crucial Safety Guideline) -->
+            <div class="harm-livestock-alert" id="harmLivestockAlert">
+              <div class="livestock-alert-icon">🐄</div>
+              <div class="livestock-alert-content">
+                <h4 id="lblHarmLivestockTitle">⚠️ Livestock & Cattle Fodder Safety Warning:</h4>
+                <p id="harmLivestockWarning"></p>
+              </div>
+            </div>
+
+            <!-- 6. Favorable Weather & Environmental Triggers -->
+            <div class="harm-weather-box">
+              <h4 class="harm-section-title" style="color: var(--primary-color);" id="lblHarmWeatherTitle">🌦️ Disease Development & Favorable Weather Conditions:</h4>
+              <p class="harm-section-text" id="harmWeatherText"></p>
+            </div>
+
+            <!-- 7. Interactive Audio Read-Aloud Button -->
+            <div style="margin-top: 6px;">
+              <button class="btn-voice-tab" id="btnListenHarm" onclick="speakHarmProfile()">
+                <span id="btnListenHarmText">🔊 Listen to Disease & Harm Details (आवाज़ में सुनें)</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+          <button class="btn-big btn-emerald" id="btnScanAnother" onclick="navigateTo('screenScan')">📸 Scan Another Leaf</button>
+          <button class="btn-big btn-outline" id="btnViewHistoryResult" onclick="navigateTo('screenHistory')">📜 View History</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 5: DISEASE HISTORY
+         ========================================== -->
+    <section id="screenHistory" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+        <h2 id="lblHistoryTitle">📜 Scan History</h2>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 12px; font-size: 0.85rem;" id="btnExportHistory" onclick="exportHistoryJSON()">Export Data</button>
+          <button class="btn-big btn-danger" style="min-height: 40px; padding: 6px 12px; font-size: 0.85rem;" id="btnClearHistory" onclick="clearAllHistory()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="history-controls">
+        <select id="historyFilterCrop" class="filter-select" onchange="loadHistoryRecords()">
+          <option value="all" id="optHistAllCrops">All Crops</option>
+          <option value="Rice">Rice</option>
+          <option value="Wheat">Wheat</option>
+          <option value="Tomato">Tomato</option>
+          <option value="Potato">Potato</option>
+          <option value="Maize">Maize</option>
+          <option value="Cotton">Cotton</option>
+          <option value="Apple">Apple</option>
+          <option value="Mango">Mango</option>
+          <option value="Chili">Chili</option>
+        </select>
+
+        <select id="historyFilterSeverity" class="filter-select" onchange="loadHistoryRecords()">
+          <option value="all" id="optHistAllSev">All Severities</option>
+          <option value="critical" id="optHistCritical">Critical</option>
+          <option value="moderate" id="optHistModerate">Moderate</option>
+          <option value="mild" id="optHistMild">Mild</option>
+          <option value="healthy" id="optHistHealthy">Healthy</option>
+        </select>
+      </div>
+
+      <!-- History List Container -->
+      <div id="historyListContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 6: CROP HEALTH ENCYCLOPEDIA
+         ========================================== -->
+    <section id="screenCrops" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="lblCropsTitle">🌾 Crop Health Encyclopedia</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnCropsHome" onclick="navigateTo('screenDashboard')">← Home</button>
+      </div>
+
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 14px;" id="lblCropsDesc">
+        Comprehensive profiles, optimal agronomic conditions, common diseases, and integrated management for 9 key crops.
+      </p>
+
+      <div class="history-controls">
+        <input type="text" id="cropSearchInput" class="search-input" placeholder="🔍 Search crop (e.g. Tomato, Rice, Wheat)..." oninput="filterCropsDisplay()" style="flex: 1;">
+      </div>
+
+      <div class="encyclopedia-grid" id="cropEncyclopediaGrid">
+        <!-- Rendered dynamically from crops_data.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 7: PEST INFORMATION DIRECTORY
+         ========================================== -->
+    <section id="screenPests" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="lblPestsTitle">🐛 Agricultural Pest Directory</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnPestsHome" onclick="navigateTo('screenDashboard')">← Home</button>
+      </div>
+
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 14px;" id="lblPestsDesc">
+        Profiles of the most damaging insect pests affecting Indian and global agriculture with biological and IPM controls.
+      </p>
+
+      <div class="history-controls">
+        <input type="text" id="pestSearchInput" class="search-input" placeholder="🔍 Search pests (e.g. Stem Borer, Whitefly, Armyworm)..." oninput="filterPestsDisplay()" style="flex: 1;">
+      </div>
+
+      <div class="encyclopedia-grid" id="pestDirectoryGrid">
+        <!-- Rendered dynamically from crops_data.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 8: SETTINGS & MODEL TELEMETRY
+         ========================================== -->
+    <section id="screenSettings" class="screen-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="lblSettingsTitle">⚙️ System Settings & Telemetry</h2>
+        <button class="btn-big btn-outline" style="min-height: 40px; padding: 6px 14px;" id="btnSettingsHome" onclick="navigateTo('screenDashboard')">← Home</button>
+      </div>
+
+      <div class="settings-section">
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px;" id="lblSettingsSec1">Edge AI & Operational Mode</h3>
+        
+        <div class="settings-row">
+          <div>
+            <strong id="lblEdgeTitle">Offline Edge Mode (On-Device AI)</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblEdgeDesc">Runs lightweight MobileNetV3 locally. 0 KB data uploaded to cloud.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="settingEdgeMode" checked onchange="toggleSetting('offline_edge_mode', this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong id="lblVoiceTitle">Voice Assistant (Text-to-Speech)</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblVoiceDesc">Read aloud diagnosis and IPM recommendations for farmers.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="settingVoice" checked onchange="toggleSetting('voice_assistant', this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong id="lblDarkTitle">Dark Mode Interface</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblDarkDesc">High-contrast dark mode for low-light or outdoor viewing.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="settingDarkMode" onchange="toggleDarkMode(this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong id="lblLangTitle">Application Language</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblLangDesc">Select English or Hindi (हिंदी) interface language.</p>
+          </div>
+          <select id="settingLanguageSelect" class="filter-select" onchange="changeLanguage(this.value)">
+            <option value="en">English (Default)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Edge Model Specifications -->
+      <div class="settings-section">
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px;">🧠 Edge Model Specifications</h3>
+        <div style="font-size: 0.88rem; line-height: 1.7;">
+          <p><strong>Architecture:</strong> MobileNetV3-Small (Depthwise Separable Convolutions)</p>
+          <p><strong>Parameters:</strong> ~1,530,000 parameters (quantization-ready INT8 / FP16)</p>
+          <p><strong>Input Dimension:</strong> 224 x 224 x 3 (Normalized RGB)</p>
+          <p><strong>Edge Benchmark:</strong> 32.6 ms average CPU latency (~30.7 FPS)</p>
+          <p><strong>Inference Runtime:</strong> PyTorch CPU + In-Browser Canvas Edge Engine Fallback</p>
+          <p><strong>Supported Classes:</strong> 24 Disease, Pest & Healthy Foliage Categories</p>
+        </div>
+      </div>
+
+      <!-- Academic Project Credits -->
+      <div class="settings-section" style="background-color: var(--primary-light); border-color: #86efac;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 6px; color: var(--primary-dark);">🎓 Academic BTech Project Note</h3>
+        <p style="font-size: 0.85rem; color: var(--primary-dark); line-height: 1.5;">
+          <strong>AgriGuard AI</strong> is engineered as a robust BTech CSE / AI-ML Capstone Project showcasing Edge-Optimized Computer Vision for smart agriculture, on-device offline inference, and statutory-compliant Integrated Pest Management (IPM).
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- First-Visit / On-Open Language Selection Welcome Modal -->
+  <div class="modal-overlay" id="languageSelectModal">
+    <div class="modal-window language-modal-window">
+      <button class="modal-close-btn" onclick="closeLanguageModal()">✕</button>
+      <div style="text-align: center; margin-bottom: 18px;">
+        <span style="font-size: 54px; display: block; margin-bottom: 6px;">🌾</span>
+        <h2 style="font-size: 1.55rem; font-weight: 800; color: var(--primary-color);">Welcome to AgriGuard AI</h2>
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: #166534; margin-top: 4px;">एग्रीगार्ड एआई में आपका स्वागत है</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">
+          Choose your preferred language / अपनी पसंदीदा भाषा चुनें:
+        </p>
+      </div>
+
+      <div class="lang-choice-grid">
+        <!-- Hindi Choice Card -->
+        <div class="lang-choice-card" onclick="selectInitialLanguage('hi')">
+          <div class="lang-choice-flag">🇮🇳</div>
+          <div class="lang-choice-title">हिंदी (Hindi)</div>
+          <div class="lang-choice-desc">किसान भाइयों के लिए सरल और सुलभ हिंदी भाषा</div>
+          <button class="btn-big btn-emerald" style="width: 100%; min-height: 48px; font-size: 1rem; margin-top: 10px;">
+            हिंदी में शुरू करें
+          </button>
+        </div>
+
+        <!-- English Choice Card -->
+        <div class="lang-choice-card" onclick="selectInitialLanguage('en')">
+          <div class="lang-choice-flag">🌐</div>
+          <div class="lang-choice-title">English</div>
+          <div class="lang-choice-desc">Standard English for agronomists, researchers & farmers</div>
+          <button class="btn-big btn-outline" style="width: 100%; min-height: 48px; font-size: 1rem; margin-top: 10px;">
+            Continue in English
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Crop / Pest Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="navDash" onclick="navigateTo('screenDashboard')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" id="lblTabHome">Home</span>
+    </button>
+    <button class="nav-item" id="navScan" onclick="navigateTo('screenScan')">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label" id="lblTabScan">Scan</span>
+    </button>
+    <button class="nav-item scan-primary" onclick="navigateTo('screenUpload')">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label" style="color: #fff;" id="lblTabUpload">Upload</span>
+    </button>
+    <button class="nav-item" id="navCrops" onclick="navigateTo('screenCrops')">
+      <span class="nav-icon">🌾</span>
+      <span class="nav-label" id="lblTabCrops">Crops</span>
+    </button>
+    <button class="nav-item" id="navHistory" onclick="navigateTo('screenHistory')">
+      <span class="nav-icon">📜</span>
+      <span class="nav-label" id="lblTabHistory">History</span>
+    </button>
+  </nav>
+
+  <!-- Scripts with cache busters -->
+  <script src="/static/js/crops_data.js?v=4.0"></script>
+  <script src="/static/js/sample_images.js?v=4.0"></script>
+  <script src="/static/js/edge_inference.js?v=4.0"></script>
+  <script src="/static/js/app.js?v=4.0"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Local SQLite Database (User Scan History)
+data/*.db
+data/*.sqlite3
+
+# Environment & OS files
+.env
+.venv/
+env/
+venv/
+ENV/
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

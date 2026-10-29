@@ -1,0 +1,252 @@
+{
+  "classes": [
+    {
+      "class_id": "rice_blast",
+      "dir_name": "Rice__rice_blast",
+      "crop": "Rice",
+      "disease": "Rice Blast",
+      "type": "disease"
+    },
+    {
+      "class_id": "rice_bacterial_blight",
+      "dir_name": "Rice__rice_bacterial_blight",
+      "crop": "Rice",
+      "disease": "Bacterial Leaf Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "rice_brown_spot",
+      "dir_name": "Rice__rice_brown_spot",
+      "crop": "Rice",
+      "disease": "Brown Spot",
+      "type": "disease"
+    },
+    {
+      "class_id": "rice_stem_borer",
+      "dir_name": "Rice__rice_stem_borer",
+      "crop": "Rice",
+      "disease": "Stem Borer Damage",
+      "type": "pest"
+    },
+    {
+      "class_id": "wheat_yellow_rust",
+      "dir_name": "Wheat__wheat_yellow_rust",
+      "crop": "Wheat",
+      "disease": "Yellow / Stripe Rust",
+      "type": "disease"
+    },
+    {
+      "class_id": "wheat_powdery_mildew",
+      "dir_name": "Wheat__wheat_powdery_mildew",
+      "crop": "Wheat",
+      "disease": "Powdery Mildew",
+      "type": "disease"
+    },
+    {
+      "class_id": "wheat_aphid",
+      "dir_name": "Wheat__wheat_aphid",
+      "crop": "Wheat",
+      "disease": "Wheat Aphid Infestation",
+      "type": "pest"
+    },
+    {
+      "class_id": "tomato_early_blight",
+      "dir_name": "Tomato__tomato_early_blight",
+      "crop": "Tomato",
+      "disease": "Early Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "tomato_late_blight",
+      "dir_name": "Tomato__tomato_late_blight",
+      "crop": "Tomato",
+      "disease": "Late Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "tomato_leaf_curl",
+      "dir_name": "Tomato__tomato_leaf_curl",
+      "crop": "Tomato",
+      "disease": "Tomato Leaf Curl Virus (ToLCV)",
+      "type": "disease"
+    },
+    {
+      "class_id": "tomato_fruit_borer",
+      "dir_name": "Tomato__tomato_fruit_borer",
+      "crop": "Tomato",
+      "disease": "Fruit Borer",
+      "type": "pest"
+    },
+    {
+      "class_id": "potato_early_blight",
+      "dir_name": "Potato__potato_early_blight",
+      "crop": "Potato",
+      "disease": "Early Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "potato_late_blight",
+      "dir_name": "Potato__potato_late_blight",
+      "crop": "Potato",
+      "disease": "Late Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "maize_turcicum_leaf_blight",
+      "dir_name": "Maize__maize_turcicum_leaf_blight",
+      "crop": "Maize",
+      "disease": "Northern Corn Leaf Blight",
+      "type": "disease"
+    },
+    {
+      "class_id": "maize_fall_armyworm",
+      "dir_name": "Maize__maize_fall_armyworm",
+      "crop": "Maize",
+      "disease": "Fall Armyworm Damage",
+      "type": "pest"
+    },
+    {
+      "class_id": "cotton_leaf_curl",
+      "dir_name": "Cotton__cotton_leaf_curl",
+      "crop": "Cotton",
+      "disease": "Cotton Leaf Curl Virus",
+      "type": "disease"
+    },
+    {
+      "class_id": "cotton_pink_bollworm",
+      "dir_name": "Cotton__cotton_pink_bollworm",
+      "crop": "Cotton",
+      "disease": "Pink Bollworm Infestation",
+      "type": "pest"
+    },
+    {
+      "class_id": "apple_scab",
+      "dir_name": "Apple__apple_scab",
+      "crop": "Apple",
+      "disease": "Apple Scab",
+      "type": "disease"
+    },
+    {
+      "class_id": "apple_healthy",
+      "dir_name": "Apple__apple_healthy",
+      "crop": "Apple",
+      "disease": "Healthy Foliage",
+      "type": "healthy"
+    },
+    {
+      "class_id": "mango_anthracnose",
+      "dir_name": "Mango__mango_anthracnose",
+      "crop": "Mango",
+      "disease": "Anthracnose",
+      "type": "disease"
+    },
+    {
+      "class_id": "chili_anthracnose_dieback",
+      "dir_name": "Chili__chili_anthracnose_dieback",
+      "crop": "Chili",
+      "disease": "Anthracnose / Dieback",
+      "type": "disease"
+    },
+    {
+      "class_id": "chili_leaf_curl",
+      "dir_name": "Chili__chili_leaf_curl",
+      "crop": "Chili",
+      "disease": "Chili Leaf Curl (Murda)",
+      "type": "disease"
+    },
+    {
+      "class_id": "tomato_healthy",
+      "dir_name": "Tomato__tomato_healthy",
+      "crop": "Tomato",
+      "disease": "Healthy Foliage",
+      "type": "healthy"
+    },
+    {
+      "class_id": "potato_healthy",
+      "dir_name": "Potato__potato_healthy",
+      "crop": "Potato",
+      "disease": "Healthy Foliage",
+      "type": "healthy"
+    }
+  ],
+  "splits": {
+    "train": {
+      "Rice__rice_blast": 8,
+      "Rice__rice_bacterial_blight": 8,
+      "Rice__rice_brown_spot": 8,
+      "Rice__rice_stem_borer": 8,
+      "Wheat__wheat_yellow_rust": 8,
+      "Wheat__wheat_powdery_mildew": 8,
+      "Wheat__wheat_aphid": 8,
+      "Tomato__tomato_early_blight": 8,
+      "Tomato__tomato_late_blight": 8,
+      "Tomato__tomato_leaf_curl": 8,
+      "Tomato__tomato_fruit_borer": 8,
+      "Potato__potato_early_blight": 8,
+      "Potato__potato_late_blight": 8,
+      "Maize__maize_turcicum_leaf_blight": 8,
+      "Maize__maize_fall_armyworm": 8,
+      "Cotton__cotton_leaf_curl": 8,
+      "Cotton__cotton_pink_bollworm": 8,
+      "Apple__apple_scab": 8,
+      "Apple__apple_healthy": 8,
+      "Mango__mango_anthracnose": 8,
+      "Chili__chili_anthracnose_dieback": 8,
+      "Chili__chili_leaf_curl": 8,
+      "Tomato__tomato_healthy": 8,
+      "Potato__potato_healthy": 8
+    },
+    "val": {
+      "Rice__rice_blast": 2,
+      "Rice__rice_bacterial_blight": 2,
+      "Rice__rice_brown_spot": 2,
+      "Rice__rice_stem_borer": 2,
+      "Wheat__wheat_yellow_rust": 2,
+      "Wheat__wheat_powdery_mildew": 2,
+      "Wheat__wheat_aphid": 2,
+      "Tomato__tomato_early_blight": 2,
+      "Tomato__tomato_late_blight": 2,
+      "Tomato__tomato_leaf_curl": 2,
+      "Tomato__tomato_fruit_borer": 2,
+      "Potato__potato_early_blight": 2,
+      "Potato__potato_late_blight": 2,
+      "Maize__maize_turcicum_leaf_blight": 2,
+      "Maize__maize_fall_armyworm": 2,
+      "Cotton__cotton_leaf_curl": 2,
+      "Cotton__cotton_pink_bollworm": 2,
+      "Apple__apple_scab": 2,
+      "Apple__apple_healthy": 2,
+      "Mango__mango_anthracnose": 2,
+      "Chili__chili_anthracnose_dieback": 2,
+      "Chili__chili_leaf_curl": 2,
+      "Tomato__tomato_healthy": 2,
+      "Potato__potato_healthy": 2
+    },
+    "test": {
+      "Rice__rice_blast": 2,
+      "Rice__rice_bacterial_blight": 2,
+      "Rice__rice_brown_spot": 2,
+      "Rice__rice_stem_borer": 2,
+      "Wheat__wheat_yellow_rust": 2,
+      "Wheat__wheat_powdery_mildew": 2,
+      "Wheat__wheat_aphid": 2,
+      "Tomato__tomato_early_blight": 2,
+      "Tomato__tomato_late_blight": 2,
+      "Tomato__tomato_leaf_curl": 2,
+      "Tomato__tomato_fruit_borer": 2,
+      "Potato__potato_early_blight": 2,
+      "Potato__potato_late_blight": 2,
+      "Maize__maize_turcicum_leaf_blight": 2,
+      "Maize__maize_fall_armyworm": 2,
+      "Cotton__cotton_leaf_curl": 2,
+      "Cotton__cotton_pink_bollworm": 2,
+      "Apple__apple_scab": 2,
+      "Apple__apple_healthy": 2,
+      "Mango__mango_anthracnose": 2,
+      "Chili__chili_anthracnose_dieback": 2,
+      "Chili__chili_leaf_curl": 2,
+      "Tomato__tomato_healthy": 2,
+      "Potato__potato_healthy": 2
+    }
+  }
+}
