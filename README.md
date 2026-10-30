@@ -7,6 +7,12 @@
 > Optional account backup is implemented in [`backend/README.md`](backend/README.md)
 > with FastAPI, PostgreSQL and Firebase Authentication, connected to the Flutter Backup tab.
 >
+> **Project guides:** [technical build report](docs/AgriGuard-Technical-Build-Report.pdf),
+> [app guide and judge Q&A](docs/AgriGuard-App-and-Judge-QA.pdf), and
+> [seven-slide PPT blueprint](docs/AgriGuard-Seven-Slide-PPT-Blueprint.pdf).
+> The blueprint follows the participant guide's required seven-slide format; the
+> preserved 12-slide presentation is separate.
+>
 > **The documentation below describes the original legacy web demo.** Its
 > accuracy, confidence, offline neural-inference and benchmark claims must not
 > be used as evidence for the new model. The new pipeline does not use its
