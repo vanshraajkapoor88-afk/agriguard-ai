@@ -1,0 +1,39 @@
+# Local emulator demonstration only. Not a production deployment configuration.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: agriguard
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: agriguard
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agriguard -d agriguard"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  firebase:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.firebase
+    ports:
+      - "127.0.0.1:9099:9099"
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql://agriguard:local-demo-only@postgres:5432/agriguard
+      FIREBASE_PROJECT_ID: demo-agriguard
+      FIREBASE_AUTH_EMULATOR_HOST: firebase:9099
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      firebase:
+        condition: service_started
+volumes:
+  postgres_data:

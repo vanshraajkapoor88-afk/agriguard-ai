@@ -1,0 +1,78 @@
+{
+  "android_integration": "passed",
+  "android_evaluation": {
+    "runtime": "2.20.0-dev0+selfbuilt",
+    "backend": "Native LiteRT CPU",
+    "samples": 150,
+    "correct": 137,
+    "accuracy": 0.9133333333333333,
+    "reference_runtime": "2.16.1",
+    "reference_accuracy": 0.9066666666666666,
+    "class_agreement": 0.9733333333333334,
+    "mean_absolute_score_delta": 0.012390625,
+    "max_absolute_score_delta": 0.1875,
+    "certain_count": 128,
+    "correct_certain_count": 123,
+    "mean_model_call_ms": 86.06229333333333,
+    "mean_photo_to_result_ms": 111.62766666666666,
+    "classes": [
+      "tomato_early_blight",
+      "tomato_healthy",
+      "tomato_late_blight",
+      "tomato_spider_mites",
+      "tomato_yellow_leaf_curl"
+    ],
+    "confusion_matrix": [
+      [
+        28,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        29,
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        0,
+        24,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        26
+      ]
+    ]
+  },
+  "android_backup_e2e": "passed",
+  "android_test_count": 4,
+  "backend_integration": "passed",
+  "backend_test_count": 12,
+  "backend_database": "PostgreSQL 18 (native WSL2)",
+  "firebase_auth": "official Firebase Auth emulator 15.34.2 CLI",
+  "flutter_analyze": "passed",
+  "flutter_unit_tests": "passed",
+  "flutter_unit_test_count": 2,
+  "release_apk": "passed",
+  "apk_signature": "passed",
+  "version": "1.1.0+2",
+  "network_state": "Emulator airplane mode; Wi-Fi/mobile data off; local API/Auth via ADB TCP forwarding",
+  "live_cloud_deployment": false,
+  "physical_phone_tested": false
+}

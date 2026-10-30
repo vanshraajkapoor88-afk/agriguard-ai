@@ -1,0 +1,6 @@
+tensorflow[and-cuda]==2.21.0; platform_system == "Linux"
+tensorflow==2.21.0; platform_system == "Windows"
+tf-keras==2.21.0
+tensorflow-model-optimization==0.8.0
+pillow==13.0.0
+scikit-learn>=1.6,<2
