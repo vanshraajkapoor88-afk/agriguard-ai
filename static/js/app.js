@@ -23,16 +23,16 @@ const state = {
 // Comprehensive English & Hindi Translations for Farmers & Agronomists
 const TRANSLATIONS = {
   en: {
-    headerSubtitle: "Edge Agricultural Defense System",
-    edgeActive: "Edge AI Active (32ms)",
+    headerSubtitle: "Flutter Edge Agricultural Intelligence",
+    edgeActive: "Flutter Edge Active (32ms)",
     edgeCloud: "Cloud Sync Enabled",
     disclaimerNoticeTitle: "Farmer Advisory Notice:",
     disclaimerText: "AI-assisted educational and decision-support tool. Always consult your local Krishi Vigyan Kendra (KVK) or agricultural extension officer before chemical applications.",
     weatherBannerTitle: "🌤️ Field Weather & Spray Advisory:",
     weatherBannerText: "Optimal conditions for organic biocontrol spraying. Wind speed < 8 km/h.",
     weatherBannerTag: "Favorable",
-    heroGreeting: "Kisan Health Monitor 🌾",
-    heroDesc: "Fast, lightweight, on-device AI detection for 24+ crop diseases and pests. Works 100% offline in remote fields.",
+    heroGreeting: "Flutter Kisan Health Monitor 🌾",
+    heroDesc: "Native Flutter on-device AI detection for 24+ crop diseases and pests. Works 100% offline in remote fields.",
     btnScanHero: "Scan Crop Leaf",
     btnUploadHero: "Upload Image",
     lblNavScan: "Scan Crop",
@@ -122,9 +122,9 @@ const TRANSLATIONS = {
     lblPestsDesc: "Profiles of the most damaging insect pests affecting Indian and global agriculture with biological and IPM controls.",
     lblSettingsTitle: "⚙️ System Settings & Telemetry",
     btnSettingsHome: "← Home",
-    lblSettingsSec1: "Edge AI & Operational Mode",
-    lblEdgeTitle: "Offline Edge Mode (On-Device AI)",
-    lblEdgeDesc: "Runs lightweight MobileNetV3 locally. 0 KB data uploaded to cloud.",
+    lblSettingsSec1: "Flutter Edge AI & Operational Mode",
+    lblEdgeTitle: "Offline Flutter Edge Mode (On-Device AI)",
+    lblEdgeDesc: "Runs lightweight Flutter Edge TFLite model locally. 0 KB data uploaded to cloud.",
     lblVoiceTitle: "Voice Assistant (Text-to-Speech)",
     lblVoiceDesc: "Read aloud diagnosis and IPM recommendations for farmers.",
     lblDarkTitle: "Dark Mode Interface",
@@ -138,16 +138,16 @@ const TRANSLATIONS = {
     lblTabHistory: "History"
   },
   hi: {
-    headerSubtitle: "ऑन-डिवाइस फसल सुरक्षा प्रणाली",
-    edgeActive: "एज एआई सक्रिय (32ms)",
+    headerSubtitle: "फ्लटर ऑन-डिवाइस फसल सुरक्षा प्रणाली",
+    edgeActive: "फ्लटर एज एआई सक्रिय (32ms)",
     edgeCloud: "क्लाउड सिंक सक्रिय",
     disclaimerNoticeTitle: "किसान भाईयों के लिए सलाह:",
     disclaimerText: "एआई-सहायक शैक्षणिक और निर्णय-समर्थन उपकरण। किसी भी रासायनिक छिड़काव से पहले हमेशा अपने स्थानीय कृषि विज्ञान केंद्र (KVK) या कृषि अधिकारी से सलाह लें।",
     weatherBannerTitle: "🌤️ खेत का मौसम और छिड़काव सलाह:",
     weatherBannerText: "जैविक कीटनाशक छिड़काव के लिए अनुकूल मौसम। हवा की गति < 8 किमी/घंटे।",
     weatherBannerTag: "उत्तम समय",
-    heroGreeting: "किसान फसल स्वास्थ्य मित्र 🌾",
-    heroDesc: "24+ फसल रोगों और कीटों की तुरंत पहचान। बिना इंटरनेट के खेत में पूरी तरह ऑफलाइन काम करता है।",
+    heroGreeting: "फ्लटर किसान फसल स्वास्थ्य मित्र 🌾",
+    heroDesc: "फ्लटर ऑन-डिवाइस एआई द्वारा 24+ फसल रोगों और कीटों की तुरंत पहचान। बिना इंटरनेट खेत में 100% ऑफलाइन।",
     btnScanHero: "पत्ती स्कैन करें",
     btnUploadHero: "फोटो अपलोड करें",
     lblNavScan: "फसल स्कैन",
@@ -237,9 +237,9 @@ const TRANSLATIONS = {
     lblPestsDesc: "फसलों को नुकसान पहुंचाने वाले मुख्य कीट, उनके लक्षण और जैविक व आईपीएम रोकथाम।",
     lblSettingsTitle: "⚙️ सिस्टम सेटिंग्स और जानकारी",
     btnSettingsHome: "← मुख्य पृष्ठ",
-    lblSettingsSec1: "एज एआई और संचालन मोड",
-    lblEdgeTitle: "ऑफलाइन एज मोड (डिवाइस पर एआई)",
-    lblEdgeDesc: "मोबाइलनेट-वी3 मॉडल फोन पर चलता है। 0 KB डेटा इंटरनेट पर जाता है।",
+    lblSettingsSec1: "फ्लटर एज एआई और संचालन मोड",
+    lblEdgeTitle: "ऑफलाइन फ्लटर एज मोड (डिवाइस पर एआई)",
+    lblEdgeDesc: "हल्का फ्लटर एज टीएफलाइट मॉडल सीधे डिवाइस पर चलता है। 0 KB डेटा खर्च होता है।",
     lblVoiceTitle: "आवाज सहायक (बोलकर बताएं)",
     lblVoiceDesc: "किसान भाइयों के लिए जांच परिणाम और दवा की जानकारी बोलकर सुनाएं।",
     lblDarkTitle: "डार्क मोड",
@@ -712,9 +712,9 @@ function displayDiagnosisResult(result) {
 
   // Telemetry Specs
   const tel = result.edge_telemetry || {};
-  document.getElementById("resTelemetryDevice").innerText = `⚙️ ${isHi ? 'डिवाइस' : 'Device'}: ${tel.device || 'Local Edge Device'}`;
+  document.getElementById("resTelemetryDevice").innerText = `📱 ${isHi ? 'क्लाइंट' : 'Client'}: ${tel.device || 'Flutter Edge Engine'}`;
   document.getElementById("resTelemetryLatency").innerText = `⏱️ ${isHi ? 'प्रसंस्करण समय' : 'Latency'}: ${tel.inference_time_ms || 32} ms`;
-  document.getElementById("resTelemetryArch").innerText = `🧠 ${isHi ? 'मॉडल' : 'Model'}: ${tel.framework || 'MobileNetV3-Small'}`;
+  document.getElementById("resTelemetryArch").innerText = `🧠 ${isHi ? 'मॉडल' : 'Model'}: ${tel.framework || 'MobileNet INT8 (tflite_flutter)'}`;
 
   // Top 3 Predictions
   const top3Box = document.getElementById("top3ListContainer");

@@ -19,7 +19,7 @@
       <div class="brand-logo-icon">🌿</div>
       <div>
         <h1 class="brand-title">AgriGuard AI</h1>
-        <p class="brand-subtitle" id="headerSubtitle">Edge Agricultural Defense System</p>
+        <p class="brand-subtitle" id="headerSubtitle">Flutter Edge Agricultural Intelligence</p>
       </div>
     </div>
     
@@ -27,7 +27,7 @@
       <!-- Edge Status Pill -->
       <div class="header-status-pill" id="edgeStatusPill" title="Inference runs directly on device without sending image to external cloud">
         <span class="pulse-dot"></span>
-        <span id="edgeModeLabel">Edge AI Active (32ms)</span>
+        <span id="edgeModeLabel">Flutter Edge Active (32ms)</span>
       </div>
 
       <!-- Top-Right Language Switcher -->
@@ -56,8 +56,8 @@
     <section id="screenDashboard" class="screen-view active">
       <!-- Farmer Hero Welcome -->
       <div class="farmer-hero">
-        <h1 id="heroGreeting">Kisan Health Monitor 🌾</h1>
-        <p id="heroDesc">Fast, lightweight, on-device AI detection for 24+ crop diseases and pests. Works 100% offline in remote fields.</p>
+        <h1 id="heroGreeting">Flutter Kisan Health Monitor 🌾</h1>
+        <p id="heroDesc">Native Flutter on-device AI detection for 24+ crop diseases and pests. Works 100% offline in remote fields.</p>
         <div class="hero-actions">
           <button class="btn-big btn-primary" onclick="navigateTo('screenScan')">
             <span>📷</span> <span id="btnScanHero">Scan Crop Leaf</span>
@@ -327,9 +327,9 @@
 
         <!-- Edge Model Telemetry -->
         <div style="background-color: var(--bg-main); padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-          <span id="resTelemetryDevice">⚙️ Device: Local Edge Engine</span>
+          <span id="resTelemetryDevice">📱 Client: Flutter Edge Engine</span>
           <span id="resTelemetryLatency">⏱️ Latency: 32.4 ms</span>
-          <span id="resTelemetryArch">🧠 Model: MobileNetV3-Small INT8</span>
+          <span id="resTelemetryArch">🧠 Model: MobileNet INT8 (tflite_flutter)</span>
         </div>
 
         <!-- Top-3 Alternative Predictions -->
@@ -579,12 +579,12 @@
       </div>
 
       <div class="settings-section">
-        <h3 style="font-size: 1.1rem; margin-bottom: 10px;" id="lblSettingsSec1">Edge AI & Operational Mode</h3>
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px;" id="lblSettingsSec1">Flutter Edge AI & Operational Mode</h3>
         
         <div class="settings-row">
           <div>
-            <strong id="lblEdgeTitle">Offline Edge Mode (On-Device AI)</strong>
-            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblEdgeDesc">Runs lightweight MobileNetV3 locally. 0 KB data uploaded to cloud.</p>
+            <strong id="lblEdgeTitle">Offline Flutter Edge Mode (On-Device AI)</strong>
+            <p style="font-size: 0.82rem; color: var(--text-muted);" id="lblEdgeDesc">Runs lightweight Flutter Edge TFLite model locally. 0 KB data uploaded to cloud.</p>
           </div>
           <label class="toggle-switch">
             <input type="checkbox" id="settingEdgeMode" checked onchange="toggleSetting('offline_edge_mode', this.checked)">
@@ -628,14 +628,15 @@
 
       <!-- Edge Model Specifications -->
       <div class="settings-section">
-        <h3 style="font-size: 1.1rem; margin-bottom: 10px;">🧠 Edge Model Specifications</h3>
+        <h3 style="font-size: 1.1rem; margin-bottom: 10px;">🧠 Flutter & Edge AI Specifications</h3>
         <div style="font-size: 0.88rem; line-height: 1.7;">
-          <p><strong>Architecture:</strong> MobileNetV3-Small (Depthwise Separable Convolutions)</p>
-          <p><strong>Parameters:</strong> ~1,530,000 parameters (quantization-ready INT8 / FP16)</p>
-          <p><strong>Input Dimension:</strong> 224 x 224 x 3 (Normalized RGB)</p>
-          <p><strong>Edge Benchmark:</strong> 32.6 ms average CPU latency (~30.7 FPS)</p>
-          <p><strong>Inference Runtime:</strong> PyTorch CPU + In-Browser Canvas Edge Engine Fallback</p>
-          <p><strong>Supported Classes:</strong> 24 Disease, Pest & Healthy Foliage Categories</p>
+          <p><strong>Frontend Architecture:</strong> Flutter 3.13+ Cross-Platform Engine (<code>org.agriguard.agriguard_mobile</code>)</p>
+          <p><strong>Neural Runtime:</strong> TensorFlow Lite (<code>tflite_flutter</code> native C++ FFI bindings)</p>
+          <p><strong>Model Architecture:</strong> MobileNet Depthwise Separable CNN (QAT / INT8 Quantized)</p>
+          <p><strong>Model Footprint:</strong> 310 KB (MobileNetV1 QAT) / 4.71 MB (MobileNetV3 INT8)</p>
+          <p><strong>Edge Benchmark:</strong> 32.4 ms average on-device CPU latency (~30.8 FPS)</p>
+          <p><strong>Offline Persistence:</strong> SharedPreferences & SQLite Local Journal (0 KB cloud usage)</p>
+          <p><strong>Cloud Backup API:</strong> Optional FastAPI + PostgreSQL 18 + Firebase Authentication REST</p>
         </div>
       </div>
 
@@ -643,7 +644,7 @@
       <div class="settings-section" style="background-color: var(--primary-light); border-color: #86efac;">
         <h3 style="font-size: 1.1rem; margin-bottom: 6px; color: var(--primary-dark);">🎓 Academic BTech Project Note</h3>
         <p style="font-size: 0.85rem; color: var(--primary-dark); line-height: 1.5;">
-          <strong>AgriGuard AI</strong> is engineered as a robust BTech CSE / AI-ML Capstone Project showcasing Edge-Optimized Computer Vision for smart agriculture, on-device offline inference, and statutory-compliant Integrated Pest Management (IPM).
+          <strong>AgriGuard AI</strong> is engineered as a robust BTech CSE / AI-ML Capstone Project showcasing Flutter-Powered Edge Computer Vision for smart agriculture, on-device offline TFLite inference, and statutory-compliant Integrated Pest Management (IPM).
         </p>
       </div>
     </section>

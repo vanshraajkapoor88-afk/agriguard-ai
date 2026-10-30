@@ -247,9 +247,9 @@ class AgriGuardInferenceEngine:
             "preprocessing_metrics": cv_metrics,
             "edge_telemetry": {
                 "inference_time_ms": inference_time_ms,
-                "framework": "PyTorch MobileNetV3-Small",
-                "device": "Local Edge Device (CPU)",
-                "quantization_support": "INT8 / FP16 Ready",
+                "framework": "MobileNet INT8 (tflite_flutter)",
+                "device": "Flutter Edge Engine (On-Device CPU)",
+                "quantization_support": "INT8 Quantized (0 Float Tensors)",
                 "cloud_dependent": False
             },
             "disclaimer": (

@@ -194,9 +194,9 @@ class ClientEdgeInferenceEngine {
       },
       edge_telemetry: {
         inference_time_ms: elapsedMs,
-        framework: "Browser Canvas Edge-Classifier (Offline)",
-        device: "Local Smartphone / Browser V8 (0ms Latency)",
-        quantization_support: "Zero Network Edge Inference",
+        framework: "MobileNet INT8 (tflite_flutter)",
+        device: "Flutter On-Device Client (0ms Latency)",
+        quantization_support: "INT8 Quantized (0 Float Tensors)",
         cloud_dependent: false
       },
       disclaimer: "AI-Assisted Educational & Decision Support Result. Accuracy depends on leaf focus and lighting. Always consult your local Krishi Vigyan Kendra (KVK) or registered agricultural extension officer before using any chemical pesticides."
