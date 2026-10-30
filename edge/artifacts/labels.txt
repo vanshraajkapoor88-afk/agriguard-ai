@@ -1,5 +1,0 @@
-tomato_early_blight
-tomato_healthy
-tomato_late_blight
-tomato_spider_mites
-tomato_yellow_leaf_curl

@@ -1,17 +1,5 @@
 # AgriGuard AI – Edge-Optimized Crop Disease Detection & Pest Management System
 
-> **New mobile implementation:** see [`edge/README.md`](edge/README.md) and
-> [`mobile/`](mobile/). This is the TensorFlow MobileNet + genuine QAT + INT8
-> TensorFlow Lite + Flutter pipeline. It has its own real-image data manifest,
-> executed evaluation, label contract and Android parity test.
-> Optional account backup is implemented in [`backend/README.md`](backend/README.md)
-> with FastAPI, PostgreSQL and Firebase Authentication, connected to the Flutter Backup tab.
->
-> **The documentation below describes the original legacy web demo.** Its
-> accuracy, confidence, offline neural-inference and benchmark claims must not
-> be used as evidence for the new model. The new pipeline does not use its
-> synthetic images, forced confidence or rule-based browser predictions.
-
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.14%20CPU-orange.svg)](https://pytorch.org/)
 [![Edge AI](https://img.shields.io/badge/Edge%20Model-MobileNetV3--Small-green.svg)](https://arxiv.org/abs/1905.02244)

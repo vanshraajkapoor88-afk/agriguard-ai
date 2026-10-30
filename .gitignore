@@ -21,19 +21,3 @@ Thumbs.db
 # IDEs
 .vscode/
 .idea/
-
-# New real-image training inputs and reproducible build intermediates
-edge/data/
-edge/artifacts/*.keras
-edge/artifacts/*.h5
-edge/artifacts/mobilenet_float.tflite
-mobile/build/
-mobile/android/build/
-mobile/.dart_tool/
-mobile/android/local.properties
-edge/*.log
-edge/artifacts/*.weights.h5
-firebase-debug.log
-ui-debug.log
-backend/.env
-**/*service-account*.json
