@@ -644,7 +644,7 @@ def build_presentation(output_path="AgriGuard_AI_Complete_Presentation.pptx"):
         ("Frontend Ecosystem", "Flutter 3.13+ (Dart) — Native cross-platform Android mobile app, Material 3 UI, tflite_flutter FFI, image_picker, shared_preferences, path_provider"),
         ("AI Engine & Vision", "PyTorch 2.x, MobileNetV1 QAT, MobileNetV3-Small INT8, TensorFlow Lite (tflite_flutter), TorchScript, OpenCV CLAHE"),
         ("Backend & Serving", "Python 3.12, Waitress WSGI on 5000, FastAPI on 8080, Firebase Auth REST integration"),
-        ("Storage & DevOps", "SQLite 3 local journal, PostgreSQL 18 JSONB backup, GitHub Private Repo, pytest suite")
+        ("Storage & DevOps", "SQLite 3 local journal, PostgreSQL 18 JSONB backup, GitHub Public Repo, pytest suite")
     ]
 
     for title, desc in stack_data:
@@ -700,7 +700,7 @@ def build_presentation(output_path="AgriGuard_AI_Complete_Presentation.pptx"):
     
     rp1 = rtf.paragraphs[0]
     rp1.alignment = PP_ALIGN.CENTER
-    rp1.text = "PRIVATE HACKATHON REPOSITORY"
+    rp1.text = "PUBLIC HACKATHON REPOSITORY"
     rp1.font.size = Pt(10)
     rp1.font.bold = True
     rp1.font.color.rgb = COLOR_LIME

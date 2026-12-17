@@ -490,7 +490,7 @@ def create_presentation(output_path="AgriGuard_AI_Presentation.pptx"):
         ("📱 Frontend / PWA", "HTML5, CSS3, ES6+ Vanilla JavaScript\nService Worker (sw.js) for full offline caching\nWeb Speech API (Hindi + English TTS)\nResponsive Mobile-First UI (48px targets)"),
         ("🧠 Edge AI & Vision", "PyTorch 2.x (MobileNetV3-Small architecture)\nDynamic INT8 Quantization (torch.ao.quantization)\nTorchScript Tracing (agriguard_mobilenetv3.pt)\nOpenCV (cv2) CLAHE & Color Space Masking"),
         ("⚙️ Backend & WSGI", "Python 3.12 + Flask 3.0 REST API\nWaitress WSGI Production Server (6 worker threads)\nRESTful endpoints (/api/predict, /api/history)\nTemperature Scaling calibration layer"),
-        ("💾 Storage & DevOps", "SQLite 3 (agriguard.db) for local history\nJSON Crops & Pests Knowledge Base\nGitHub Private Repo (vanshraajkapoor88-afk/agriguard-ai)\nAutomated Unit & System Test Suite (test_app.py)")
+        ("💾 Storage & DevOps", "SQLite 3 (agriguard.db) for local history\nJSON Crops & Pests Knowledge Base\nGitHub Public Repo (vanshraajkapoor88-afk/agriguard-ai)\nAutomated Unit & System Test Suite (test_app.py)")
     ]
 
     for i, (category, items) in enumerate(tech_stack):
@@ -539,7 +539,7 @@ def create_presentation(output_path="AgriGuard_AI_Presentation.pptx"):
     p12_2.space_before = Pt(14)
 
     p12_3 = tf12.add_paragraph()
-    p12_3.text = "• 100% On-Device MobileNetV3 INT8 Classification (32ms)\n• Full Bilingual English & हिंदी Interface with Audio Voice Guidance\n• Actionable IPM, Biological Solutions & Cattle Fodder Safety Warnings\n• Private GitHub Repository: https://github.com/vanshraajkapoor88-afk/agriguard-ai"
+    p12_3.text = "• 100% On-Device MobileNetV3 INT8 Classification (32ms)\n• Full Bilingual English & हिंदी Interface with Audio Voice Guidance\n• Actionable IPM, Biological Solutions & Cattle Fodder Safety Warnings\n• Public GitHub Repository: https://github.com/vanshraajkapoor88-afk/agriguard-ai"
     p12_3.font.size = Pt(14)
     p12_3.font.color.rgb = RGBColor(167, 243, 208)
     p12_3.space_before = Pt(16)
